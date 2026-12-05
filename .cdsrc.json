@@ -1,0 +1,35 @@
+
+{
+    "requires": {
+        "auth": {
+            "[development]": {
+                "kind": "basic",
+                "users": {
+                    "admin": {
+                        "password": "admin",
+                        "roles": ["GalacticAdmin"]
+                    },
+                    "earthUser": {
+                        "password": "earthUser",
+                        "roles": ["GalacticUser"],
+                        "attr": {
+                            "originPlanet": "a7e3b921-4f82-4c16-9d35-8b62f0e714ac"
+                        }
+                    },
+                    "marsUser": {
+                        "password": "marsUser",
+                        "roles": ["GalacticUser"],
+                        "attr": {
+                            "originPlanet": "d2c8f406-7a13-4e95-b621-3f89a0cd527e"
+                        }
+                    },
+                    "guest": {
+                        "password": "guest",
+                        "roles": []
+                    },
+                    "*": false
+                }
+            }
+        }
+    }
+}
