@@ -3,6 +3,7 @@ target/
 _out/
 gen/
 .cds/
+.vscode/
 
 .cdsrc-private.json
 default-*.json
