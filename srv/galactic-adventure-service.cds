@@ -10,7 +10,7 @@ service GalacticAdventureService {
             where: 'originPlanet_ID = $user.originPlanet'
         },
         {
-            gratn: '*',
+            grant: '*',
             to: 'GalacticAdmin'
         }
     ]
