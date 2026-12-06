@@ -26,6 +26,13 @@
                             "originPlanet": "d2c8f406-7a13-4e95-b621-3f89a0cd527e"
                         }
                     },
+                    "jupiterUser": {
+                        "password": "jupiterUser",
+                        "roles": ["GalacticUser"],
+                        "attr": {
+                            "originPlanet": "6b91e5a3-2d74-48fc-a903-5c17e8b624df"
+                        }
+                    },
                     "guest": {
                         "password": "guest",
                         "roles": []
