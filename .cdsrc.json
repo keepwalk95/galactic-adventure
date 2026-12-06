@@ -1,5 +1,8 @@
 
 {
+    "fiori": {
+        "draft_new_action": true
+    },
     "requires": {
         "auth": {
             "[development]": {

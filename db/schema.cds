@@ -16,15 +16,21 @@ entity Spacefarers : cuid, managed {
 
     @mandatory
     @assert.target
-    originPlanet : Association to Planets;
+    @Common.Text: (originPlanet.name)
+    @Common.TextArrangement: #TextOnly
+    originPlanet : Association to Planets not null;
 
     @mandatory
     @assert.target
-    department : Association to Departments;
+    @Common.Text: (department.name)
+    @Common.TextArrangement: #TextOnly
+    department : Association to Departments not null;
 
     @mandatory
     @assert.target
-    position : Association to Positions;
+    @Common.Text: (position.name)
+    @Common.TextArrangement: #TextOnly
+    position : Association to Positions not null;
 }
 
 entity Planets : cuid {
