@@ -12,7 +12,13 @@
   },
   "scripts": {
     "start": "cds-serve",
-    "watch-spacefarers": "cds watch --open galactic.adventure.spacefarers/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-spacefarers": "cds watch --open galactic.adventure.spacefarers/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "setup": "npm ci && npm run db:deploy",
+    "dev": "npm run mail:start && npm run watch",
+    "db:deploy": "cds deploy --to sqlite:db.sqlite",
+    "mail:start": "docker compose up -d",
+    "mail:stop": "docker compose down",
+    "watch": "cds watch"
   },
   "private": true,
   "workspaces": [
