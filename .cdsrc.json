@@ -30,6 +30,14 @@
                     "*": false
                 }
             }
+        },
+        "mail": {
+            "[development]": {
+                "host": "127.0.0.1",
+                "port": 1025,
+                "secure": false,
+                "from": "Galactic SAP-verse <galactic@galactic.test>"
+            }
         }
     }
 }

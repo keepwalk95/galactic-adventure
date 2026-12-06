@@ -50,6 +50,17 @@ export default class GalacticAdventureService extends cds.ApplicationService {
             }
         });
 
+        this.after('CREATE', 'Spacefarers', (_, req) => {
+            // Send the welcome email only after a successful transaction commit
+            req.on('succeeded', async () => {
+                try {
+                    await sendWelcomeEmail(req.data);
+                } catch (error) {
+                    LOG.error('Failed to send welcome email', error);
+                }
+            });
+        });
+
         return super.init();
     }
 }
