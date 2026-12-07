@@ -1,6 +1,5 @@
 using GalacticAdventureService as service from '../../srv/galactic-adventure-service';
 
-// General field labels
 annotate service.Spacefarers with {
     firstName               @Common.Label: 'First Name';
     lastName                @Common.Label: 'Last Name';
@@ -8,12 +7,20 @@ annotate service.Spacefarers with {
     stardustCollection      @Common.Label: 'Stardust Collection';
     wormholeNavigationSkill @Common.Label: 'Navigation Skill';
     spacesuitColor          @Common.Label: 'Spacesuit Color';
-    originPlanet            @Common.Label: 'Origin Planet';
-    department              @Common.Label: 'Department';
-    position                @Common.Label: 'Position';
+
+    originPlanet @Common.Label: 'Origin Planet'
+                 @Common.Text: (originPlanet.name)
+                 @Common.TextArrangement: #TextOnly;
+
+    department   @Common.Label: 'Department'
+                 @Common.Text: (department.name)
+                 @Common.TextArrangement: #TextOnly;
+
+    position     @Common.Label: 'Position'
+                 @Common.Text: (position.name)
+                 @Common.TextArrangement: #TextOnly;
 };
 
-// Entity display information
 annotate service.Spacefarers with @(
     UI.HeaderInfo: {
         TypeName: 'Spacefarer',
@@ -27,7 +34,6 @@ annotate service.Spacefarers with @(
     }
 );
 
-// List Report configuration
 annotate service.Spacefarers with @(
     UI.LineItem: [
         { Value: firstName },
@@ -46,7 +52,6 @@ annotate service.Spacefarers with @(
     ]
 );
 
-// Object Page configuration
 annotate service.Spacefarers with @(
     UI.FieldGroup #PersonalInformation: {
         Data: [
@@ -94,17 +99,19 @@ annotate service.Spacefarers with @(
     ]
 );
 
-// Value Help configuration
+annotate service.Planets with @cds.odata.valuelist;
 annotate service.Planets with {
     ID   @UI.Hidden;
     name @Common.Label: 'Planet';
 };
 
+annotate service.Departments with @cds.odata.valuelist;
 annotate service.Departments with {
     ID   @UI.Hidden;
     name @Common.Label: 'Department';
 };
 
+annotate service.Positions with @cds.odata.valuelist;
 annotate service.Positions with {
     ID   @UI.Hidden;
     name @Common.Label: 'Position';

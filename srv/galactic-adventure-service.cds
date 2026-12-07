@@ -18,14 +18,22 @@ service GalacticAdventureService {
     entity Spacefarers as projection on db.Spacefarers;
 
     @readonly
-    @cds.odata.valuelist
     entity Planets as projection on db.Planets;
 
     @readonly
-    @cds.odata.valuelist
     entity Departments as projection on db.Departments;
     
     @readonly
-    @cds.odata.valuelist
     entity Positions as projection on db.Positions;
 }
+
+annotate GalacticAdventureService.Spacefarers with {
+    firstName    @mandatory;
+    lastName     @mandatory;
+    emailAddress @mandatory
+                 @assert.format: '^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$';
+
+    originPlanet @mandatory @assert.target;
+    department   @mandatory @assert.target;
+    position     @mandatory @assert.target;
+};
