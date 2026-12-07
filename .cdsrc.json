@@ -4,6 +4,14 @@
         "draft_new_action": true
     },
     "requires": {
+        "db": {
+            "[development]": {
+                "kind": "sqlite",
+                "credentials": {
+                    "url": "db.sqlite"
+                }
+            }
+        },
         "auth": {
             "[development]": {
                 "kind": "basic",
