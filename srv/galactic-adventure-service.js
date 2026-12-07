@@ -1,12 +1,11 @@
 import cds from '@sap/cds';
-import { sendWelcomeEmail } from './mail-service.js'
+import { sendWelcomeEmail } from './mail-service.js';
 import { isValidStardust, isValidNavigationSkill, addStarterBonus } from './lib/galactic-adventure-rules.js';
 
 const LOG = cds.log('galactic-adventure-service');
 
 export default class GalacticAdventureService extends cds.ApplicationService {
   async init() {
-        const { Spacefarers } = this.entities;
 
         // Enforce planet-based authorization for spacefarer assignments
         this.before(['CREATE', 'UPDATE'], 'Spacefarers', req => {
@@ -46,7 +45,7 @@ export default class GalacticAdventureService extends cds.ApplicationService {
             }
 
             if (req.event === 'CREATE' && !req.errors?.length) {
-                Object.assign(req.data, addStarterBonus(req.data))
+                Object.assign(req.data, addStarterBonus(req.data));
             }
         });
 

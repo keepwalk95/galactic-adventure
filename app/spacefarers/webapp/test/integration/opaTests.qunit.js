@@ -22,8 +22,8 @@ sap.ui.require(
     "sap/ui/thirdparty/qunit-2",
     "sap/ui/qunit/qunit-junit",
     "sap/ui/qunit/qunit-coverage",
-    "galactic/asventure/spacefarers/test/integration/SpacefarersListJourney.gen",
-    "galactic/asventure/spacefarers/test/integration/SpacefarersObjectPageJourney.gen",
+    "galactic/adventure/spacefarers/test/integration/SpacefarersListJourney.gen",
+    "galactic/adventure/spacefarers/test/integration/SpacefarersObjectPageJourney.gen",
 ], function (QUnit) {
     "use strict";
     QUnit.start();

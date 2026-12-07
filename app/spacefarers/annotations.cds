@@ -34,7 +34,6 @@ annotate service.Spacefarers with @(
         { Value: lastName },
         { Value: emailAddress },
         { Value: stardustCollection },
-        { Value: wormholeNavigationSkill },
         { Value: spacesuitColor }
     ],
 
@@ -43,7 +42,6 @@ annotate service.Spacefarers with @(
         lastName,
         emailAddress,
         stardustCollection,
-        wormholeNavigationSkill,
         spacesuitColor
     ]
 );
