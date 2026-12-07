@@ -8,6 +8,7 @@ entity Spacefarers : cuid, managed {
     lastName : String(100) not null;
 
     @mandatory
+    @assert.format: '^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$'
     emailAddress : String(255) not null;
     
     stardustCollection : Integer default 0;
