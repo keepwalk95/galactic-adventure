@@ -18,6 +18,7 @@
     "db:deploy": "cds deploy --to sqlite:db.sqlite",
     "mail:start": "docker compose up -d",
     "mail:stop": "docker compose down",
+    "test:unit": "node --test test/unit/*.test.js",
     "watch": "cds watch"
   },
   "private": true,
