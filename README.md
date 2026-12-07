@@ -4,8 +4,7 @@
 
 Ensure that the following tools are installed before setting up the application:
 
-- Node.js (a compatible LTS version)
-- npm
+- Node.js 24 LTS with npm (tested with Node.js 24.14.0)
 - Docker with Docker Compose
 
 **Important:** Docker must be running before starting the application, as Mailpit runs in a Docker container. On Windows and macOS, this typically means starting Docker Desktop.
@@ -30,10 +29,11 @@ This command starts the Mailpit container and launches the SAP CAP application i
 
 | Component | URL |
 |---|---|
-| Fiori Application | [Open Galactic Adventure](http://localhost:4004/galactic.adventure.spacefarers/index.html) |
-| CAP Service Index | http://localhost:4004 |
-| OData Service | http://localhost:4004/galactic-adventure |
-| Mailpit Web Interface | http://localhost:8025 |
+| Fiori application | [Open Galactic Adventure](http://localhost:4004/galactic.adventure.spacefarers/index.html) |
+| CAP service index | [Open the CAP service index](http://localhost:4004/) |
+| OData service | [Open the OData service document](http://localhost:4004/galactic-adventure/) |
+| OData metadata | [View the OData metadata](http://localhost:4004/galactic-adventure/$metadata) |
+| Mailpit | [Open the Mailpit inbox](http://localhost:8025/) |
 
 Mailpit captures welcome emails locally without delivering them to external recipients.
 

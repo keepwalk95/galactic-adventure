@@ -26,10 +26,10 @@ export default class GalacticAdventureService extends cds.ApplicationService {
 
             const requestedPlanetId = req.data.originPlanet_ID;
 
-            // If the payload doesn't contain the origin plant ID
             if (requestedPlanetId === undefined) return;
 
-            // Select current object's origin plant value
+            // Draft activation can include the unchanged origin planet in the update payload
+            // Compare it with the active record to detect an actual planet change
             const currentSpacefarer = await cds.db.run(cds.ql.SELECT.one.from(req.subject).columns('originPlanet_ID'));
 
             if (!currentSpacefarer) {
@@ -45,12 +45,11 @@ export default class GalacticAdventureService extends cds.ApplicationService {
         this.before(['CREATE', 'UPDATE'], 'Spacefarers', req => {
             const { stardustCollection, wormholeNavigationSkill } = req.data;
 
-            // Set default value if the star dust value is not specified
+            // Validate the received values (stardust and navigation skill)
             if (stardustCollection !== undefined && !isValidStardust(stardustCollection)) {
                 req.error(400, 'Invalid stardust collection value.');
             }
 
-            // Set default value if the navigation skill value is not specified
             if (wormholeNavigationSkill !== undefined && !isValidNavigationSkill(wormholeNavigationSkill)) {
                 req.error(400, 'Invalid navigation skill value.');
             }
